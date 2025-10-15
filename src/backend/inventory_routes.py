@@ -164,25 +164,34 @@ def get_inventory_stats():
         # Serialize the inventory to handle datetime objects
         serialized_inventory = serialize_datetime(inventory)
         
-        if serialized_inventory["success"]:
-            products = serialized_inventory["products"]
-            total_products = len(products)
-            total_quantity = sum(product["quantity"] for product in products)
-            
-            # Calculate low stock items (less than 5)
-            low_stock_items = [p for p in products if p["quantity"] < 5]
-            
-            return jsonify({
-                "success": True,
-                "stats": {
-                    "total_products": total_products,
-                    "total_quantity": total_quantity,
-                    "low_stock_count": len(low_stock_items),
-                    "low_stock_items": low_stock_items
-                }
-            })
-        else:
+        if not serialized_inventory.get("success", False):
+            # If there was an error in getting the inventory, return the error
             return jsonify(serialized_inventory), 500
+            
+        products = serialized_inventory.get("products", [])
+        
+        # Ensure products is a list
+        if not isinstance(products, list):
+            products = []
+            
+        total_products = len(products)
+        total_quantity = sum(product.get("quantity", 0) for product in products)
+        
+        # Calculate low stock items (less than 5)
+        low_stock_items = [
+            p for p in products 
+            if isinstance(p, dict) and "quantity" in p and p["quantity"] < 5
+        ]
+        
+        return jsonify({
+            "success": True,
+            "stats": {
+                "total_products": total_products,
+                "total_quantity": total_quantity,
+                "low_stock_count": len(low_stock_items),
+                "low_stock_items": low_stock_items
+            }
+        })
             
     except Exception as e:
         current_app.logger.error(f"Error getting inventory stats: {str(e)}")

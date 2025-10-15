@@ -207,48 +207,153 @@
         /* Stats Grid */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 0 0 30px 0;
         }
-
+        
         .stat-card {
             background: white;
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2e8f0;
-            text-align: center;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid #4f46e5;
+            position: relative;
+            overflow: hidden;
         }
-
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
         .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
         }
-
-        .stat-icon {
-            font-size: 2rem;
-            margin-bottom: 0.75rem;
-            display: inline-block;
+        
+        .stat-card:hover::before {
+            opacity: 1;
         }
-
+        
+        .stat-card.warning {
+            border-left-color: #eab308;
+        }
+        
+        .stat-card.warning .stat-icon-wrapper {
+            background: rgba(234, 179, 8, 0.1);
+            color: #eab308;
+        }
+        
+        .stat-card.success {
+            border-left-color: #10b981;
+        }
+        
+        .stat-card.success .stat-icon-wrapper {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .stat-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(79, 70, 229, 0.1);
+            color: #4f46e5;
+            font-size: 28px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover .stat-icon-wrapper {
+            transform: scale(1.1);
+        }
+        
+        .stat-content {
+            flex: 1;
+            text-align: left;
+        }
+        
         .stat-value {
-            font-size: 1.75rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            color: #2d3748;
-            margin-bottom: 0.25rem;
+            color: #1f2937;
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
-
+        
         .stat-label {
-            color: #718096;
-            font-size: 0.9375rem;
+            font-size: 0.9rem;
+            color: #6b7280;
             font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 6px;
+        }
+        
+        .stat-trend.up {
+            color: #10b981;
+        }
+        
+        .stat-trend.down {
+            color: #ef4444;
+        }
+        
+        .stat-trend svg {
+            width: 14px;
+            height: 14px;
+            margin-right: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .stat-icon-wrapper {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .stat-value {
+                font-size: 1.6rem;
+            }
         }
 
         /* Voice Controls */
         .voice-controls {
             background: #f8fafc;
+            border-radius: 16px;
             border-radius: 0.75rem;
             padding: 1.5rem;
             margin-bottom: 2rem;
@@ -1210,27 +1315,6 @@
                 <h2>Inventory Dashboard</h2>
                 <p class="subtitle">Manage your inventory with voice commands and real-time updates</p>
             </div>
-            <div class="dashboard-actions">
-                <button class="btn btn-primary" id="quickAddBtn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="white"/>
-                    </svg>
-                    Add Product
-                </button>
-            </div>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon">📦</div>
-                <div class="stat-value" id="totalProducts">0</div>
-                <div class="stat-label">Total Products</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">📊</div>
-                <div class="stat-value" id="lowStock">0</div>
-                <div class="stat-label">Low Stock Items</div>
-            </div>
         </div>
 
         <div class="voice-controls">
@@ -1920,17 +2004,17 @@
                     this.currentProducts = Array.isArray(inventoryData) ? inventoryData : (inventoryData.products || []);
                     
                     // Update the stats cards
-                    const statsContainer = document.getElementById('inventory-stats');
-                    if (statsContainer) {
-                        const totalProducts = document.getElementById('totalProducts');
-                        const totalValue = document.getElementById('totalValue');
-                        const lowStock = document.getElementById('lowStock');
-                        const outOfStock = document.getElementById('outOfStock');
-                        
-                        if (totalProducts) totalProducts.textContent = statsData.total_products || this.currentProducts.length;
-                        if (totalValue) totalValue.textContent = `$${Number(statsData.total_value || 0).toFixed(2)}`;
-                        if (lowStock) lowStock.textContent = statsData.low_stock_count || 0;
-                        if (outOfStock) outOfStock.textContent = statsData.out_of_stock_count || 0;
+                    const totalProductsEl = document.getElementById('total-products');
+                    const totalQuantityEl = document.getElementById('total-quantity');
+                    const lowStockEl = document.getElementById('low-stock');
+                    
+                    if (totalProductsEl) totalProductsEl.textContent = statsData.total_products || this.currentProducts.length;
+                    if (totalQuantityEl) totalQuantityEl.textContent = statsData.total_quantity || 
+                        this.currentProducts.reduce((sum, p) => sum + (p.quantity || 0), 0);
+                    if (lowStockEl) {
+                        const lowStockCount = statsData.low_stock_count || 
+                            this.currentProducts.filter(p => p.quantity < 5).length;
+                        lowStockEl.textContent = lowStockCount;
                     }
                     
                     // Update the inventory list
@@ -2012,7 +2096,7 @@
                 // Update stats
                 const totalProducts = products.length;
                 const totalQuantity = products.reduce((sum, p) => sum + p.quantity, 0);
-                const lowStockItems = products.filter(p => p.quantity < 10).length;
+                const lowStockItems = products.filter(p => p.quantity < 5).length; // Changed from 10 to 5
                 const totalValue = products.reduce((sum, p) => sum + (p.quantity * (p.price || 0)), 0);
                 
                 document.getElementById('total-products').textContent = totalProducts;
@@ -2049,7 +2133,7 @@
                 
                 // Apply stock filter
                 if (filterValue === 'low-stock') {
-                    filteredProducts = filteredProducts.filter(p => p.quantity < 10);
+                    filteredProducts = filteredProducts.filter(p => p.quantity < 5); // Changed from 10 to 5
                 } else if (filterValue === 'high-stock') {
                     filteredProducts = filteredProducts.filter(p => p.quantity >= 50);
                 }
@@ -2070,7 +2154,7 @@
                     const li = document.createElement('li');
                     li.className = 'inventory-item';
                     
-                    const stockStatus = product.quantity < 10 ? 'low-stock' : 
+                    const stockStatus = product.quantity < 5 ? 'low-stock' :  // Changed from 10 to 5
                                      product.quantity >= 50 ? 'high-stock' : 'normal-stock';
                     
                     li.innerHTML = `

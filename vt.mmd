@@ -1,0 +1,66 @@
+graph TD
+    A[Frontend] -->|HTTP Requests| B[Backend API]
+    B -->|Database Operations| C[(MongoDB)]
+    B -->|File Operations| D[(File System)]
+    
+    subgraph Frontend
+        A1[HTML/CSS/JS]
+        A2[Speech Recognition]
+        A3[Chart.js]
+        A4[UI Components]
+    end
+    
+    subgraph Backend
+        B1[Flask App]
+        B2[Authentication]
+        B3[Inventory Management]
+        B4[Speech Processing]
+    end
+    
+    A1 <-->|DOM Manipulation| A2
+    A1 <-->|Data Visualization| A3
+    A1 <-->|User Interaction| A4
+    
+    B1 -->|Routes| B2
+    B1 -->|Routes| B3
+    B1 -->|Routes| B4
+    B1 -->|File Handling| D
+    
+    C -->|Stores| E[User Data]
+    C -->|Stores| F[Inventory Data]
+    
+    D -->|Stores| G[Uploaded Files]
+    D -->|Stores| H[Logs]
+
+
+    ---
+config:
+  layout: dagre
+---
+flowchart TD
+    A["User"] -- Speaks command: Add 5 soaps --> B["Speech Recognition Frontend"]
+    B -- Converts speech to text --> C["Command Parser Frontend JS"]
+    C -- Generates structured request to /api/addItem --> D["Flask Backend API"]
+    D -- Validates input & verifies auth --> E["Authentication Module"]
+    E -- Authorized --> F["Inventory Management Module"]
+    F -- Executes operation: Add, Update, Delete, or View --> G[("MongoDB Database")]
+    G -- Stores or fetches data --> H["User & Inventory Data"]
+    F -- Logs actions or saves files --> I[("File System")]
+    G -- Sends response in JSON format --> J["Flask Response Handler"]
+    J -- Returns data or status --> K["Frontend UI"]
+    K -- Updates charts & tables --> L["Chart.js Visualization"]
+    L -- Displays output visually --> M["User"]
+     B:::ui
+     C:::ui
+     D:::logic
+     E:::logic
+     F:::logic
+     G:::data
+     H:::data
+     I:::data
+     J:::logic
+     K:::ui
+     L:::ui
+    classDef data fill:#e0f7fa,stroke:#00acc1,stroke-width:2px
+    classDef logic fill:#fff3e0,stroke:#fb8c00,stroke-width:2px
+    classDef ui fill:#e8f5e9,stroke:#43a047,stroke-width:2px
