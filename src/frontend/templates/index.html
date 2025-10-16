@@ -1480,10 +1480,10 @@
                 <p><strong>Excel File Format Requirements:</strong></p>
                 <ul style="margin-left: 20px; margin-top: 5px;">
                     <li>File format: .xlsx or .xls</li>
-                    <li>Required columns: <code>name</code>, <code>quantity</code>, <code>cost_price</code>, <code>selling_price</code></li>
-                    <li>Optional columns: <code>total_value</code>, <code>profit</code> (will be calculated automatically if missing)</li>
+                    <li>Required columns: <code>name</code>, <code>quantity</code></li>
                     <li>First row should contain column headers</li>
                     <li>Duplicate items will be merged (case-insensitive, handles singular/plural)</li>
+                    <li>Pricing and category fields are no longer supported</li>
                 </ul>
             </div>
             <input type="file" id="excelFileInput" class="file-input" accept=".xlsx,.xls" style="display: none;">
@@ -2126,8 +2126,7 @@
                 // Apply search filter
                 if (searchTerm) {
                     filteredProducts = filteredProducts.filter(p => 
-                        p.name.toLowerCase().includes(searchTerm) || 
-                        p.category?.toLowerCase().includes(searchTerm)
+                        p.name.toLowerCase().includes(searchTerm)
                     );
                 }
                 
@@ -2160,11 +2159,9 @@
                     li.innerHTML = `
                         <div class="product-info">
                             <span class="product-name">${product.name}</span>
-                            <span class="product-category">${product.category || 'Uncategorized'}</span>
                         </div>
                         <div class="product-stats">
                             <span class="product-quantity ${stockStatus}">${product.quantity} units</span>
-                            <span class="product-price">$${(product.price || 0).toFixed(2)}</span>
                             <button class="delete-btn" onclick="safeDeleteProduct('${product.name}')" title="Delete product">
                                 <svg class="delete-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14zM10 11v6M14 11v6"/>
